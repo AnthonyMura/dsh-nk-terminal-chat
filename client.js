@@ -99,16 +99,30 @@ body {
   color: #c9d1d9;
 }
 
-/* User prompt bubbles: same monospace font for consistency. */
+/* User prompt bubbles: same monospace font for consistency. The app sets
+   font-family on the inner plain-run spans, so target them directly too. */
 [data-chat-flow-kind="user"] {
   font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
     'Cascadia Mono', Consolas, monospace;
 }
 
-[data-chat-flow-kind="user"] [class*="bubble"] {
+[data-chat-flow-kind="user"] [class*="bubble"],
+[data-chat-flow-kind="user"] [class*="bubble"] * {
   font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
     'Cascadia Mono', Consolas, monospace;
   color: #c9d1d9;
+}
+
+/* Composer input: the app sets font-family on the contenteditable directly. */
+[contenteditable="true"],
+[contenteditable="true"] * {
+  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
+    'Cascadia Mono', Consolas, monospace !important;
+}
+
+textarea, input {
+  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
+    'Cascadia Mono', Consolas, monospace !important;
 }
 
 /* Terminal palette: keywords and constructs get distinct colours so dense
