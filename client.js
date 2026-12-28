@@ -74,16 +74,40 @@ window.__ModuleLoader__.load({
   [data-llm-final]::after { animation: none; }
 }
 
+/* App-wide font: JetBrains Nerd Font as the standard typeface for the whole GUI.
+   The app sets font-family directly on body, so we override it there too. */
+:root {
+  --dsw-font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
+    'Cascadia Mono', Consolas, monospace;
+}
+
+body {
+  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
+    'Cascadia Mono', Consolas, monospace !important;
+}
+
 /* Readability: render LLM reply text in a terminal-style monospace typeface.
    The shipped markdown container sets its own font-family, so it needs the rule directly. */
 [data-chat-flow-kind="assistant-step"] {
-  font-family: 'JetBrains Mono', 'JetBrainsMono NL', 'Cascadia Mono', 'Cascadia Code',
-    Consolas, monospace;
+  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
+    'Cascadia Mono', Consolas, monospace;
 }
 
 [data-chat-flow-kind="assistant-step"] [class*="markdown"] {
-  font-family: 'JetBrains Mono', 'JetBrainsMono NL', 'Cascadia Mono', 'Cascadia Code',
-    Consolas, monospace;
+  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
+    'Cascadia Mono', Consolas, monospace;
+  color: #c9d1d9;
+}
+
+/* User prompt bubbles: same monospace font for consistency. */
+[data-chat-flow-kind="user"] {
+  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
+    'Cascadia Mono', Consolas, monospace;
+}
+
+[data-chat-flow-kind="user"] [class*="bubble"] {
+  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
+    'Cascadia Mono', Consolas, monospace;
   color: #c9d1d9;
 }
 
@@ -176,6 +200,10 @@ window.__ModuleLoader__.load({
         style.textContent = CSS_TEXT;
         document.head.appendChild(style);
 
+        /* Set the font variable inline on :root for reliability (beats any app inline style). */
+        const FONT_VAR = "'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace";
+        document.documentElement.style.setProperty('--dsw-font-family', FONT_VAR);
+
         let queued = false;
         const observer = new MutationObserver(() => {
           if (queued) return;
@@ -196,6 +224,7 @@ window.__ModuleLoader__.load({
         const dispose = () => {
           observer.disconnect();
           style.remove();
+          document.documentElement.style.removeProperty('--dsw-font-family');
         };
         /* Page unload drops the style and observer anyway; ctx.effect adds hot-reload cleanup.
            ctx.effect runs the callback at once and collects its return value as the disposer. */
