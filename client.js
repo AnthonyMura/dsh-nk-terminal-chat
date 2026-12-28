@@ -1,13 +1,12 @@
 /**
- * @local/llm-chat-bubbles — Web client decoration.
+ * @local/terminal-chat — Web client decoration.
  *
- * Marks every visible LLM reply sheet with a bubble look, and on the final
- * answer of a turn that contains thinking/process content adds a "[reply]"
- * separator above it plus an animated pink-to-orange gradient ring.
- * All work is DOM marking plus injected CSS; no slot registration is needed.
+ * Chat-view styling only: bubble cards, "[reply]" separator, animated ring
+ * and the terminal semantic palette. Fonts and sizes are managed by the
+ * typography setup, not here. All work is DOM marking plus injected CSS.
  */
 window.__ModuleLoader__.load({
-  id: '@local/llm-chat-bubbles',
+  id: '@local/terminal-chat',
   factory() {
     const BUBBLE = 'data-llm-bubble';
     const FINAL = 'data-llm-final';
@@ -16,7 +15,7 @@ window.__ModuleLoader__.load({
       '[data-step-process], [data-turn-process-member], [data-chat-flow-kind="tool-call"], [data-variant="think"]';
 
     const CSS_TEXT = `
-/* @local/llm-chat-bubbles */
+/* @local/terminal-chat */
 
 /* Bubble around every visible LLM reply sheet. */
 [data-llm-bubble] {
@@ -74,55 +73,15 @@ window.__ModuleLoader__.load({
   [data-llm-final]::after { animation: none; }
 }
 
-/* App-wide font: JetBrains Nerd Font as the standard typeface for the whole GUI.
-   The app sets font-family directly on body, so we override it there too. */
-:root {
-  --dsw-font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
-    'Cascadia Mono', Consolas, monospace;
-}
-
-body {
-  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
-    'Cascadia Mono', Consolas, monospace !important;
-}
-
-/* Readability: render LLM reply text in a terminal-style monospace typeface.
-   The shipped markdown container sets its own font-family, so it needs the rule directly. */
-[data-chat-flow-kind="assistant-step"] {
-  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
-    'Cascadia Mono', Consolas, monospace;
-}
-
+/* Base prose colour for assistant replies; semantic colours follow below. */
 [data-chat-flow-kind="assistant-step"] [class*="markdown"] {
-  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
-    'Cascadia Mono', Consolas, monospace;
   color: #c9d1d9;
 }
 
-/* User prompt bubbles: same monospace font for consistency. The app sets
-   font-family on the inner plain-run spans, so target them directly too. */
-[data-chat-flow-kind="user"] {
-  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
-    'Cascadia Mono', Consolas, monospace;
-}
-
+/* User prompt bubbles share the same base colour. */
 [data-chat-flow-kind="user"] [class*="bubble"],
 [data-chat-flow-kind="user"] [class*="bubble"] * {
-  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
-    'Cascadia Mono', Consolas, monospace;
   color: #c9d1d9;
-}
-
-/* Composer input: the app sets font-family on the contenteditable directly. */
-[contenteditable="true"],
-[contenteditable="true"] * {
-  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
-    'Cascadia Mono', Consolas, monospace !important;
-}
-
-textarea, input {
-  font-family: 'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono',
-    'Cascadia Mono', Consolas, monospace !important;
 }
 
 /* Terminal palette: keywords and constructs get distinct colours so dense
@@ -210,13 +169,9 @@ textarea, input {
       apply(ctx) {
         try {
         const style = document.createElement('style');
-        style.setAttribute('data-plugin', '@local/llm-chat-bubbles');
+        style.setAttribute('data-plugin', '@local/terminal-chat');
         style.textContent = CSS_TEXT;
         document.head.appendChild(style);
-
-        /* Set the font variable inline on :root for reliability (beats any app inline style). */
-        const FONT_VAR = "'JetBrainsMono NFM', 'JetBrainsMono NF', 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace";
-        document.documentElement.style.setProperty('--dsw-font-family', FONT_VAR);
 
         let queued = false;
         const observer = new MutationObserver(() => {
@@ -238,11 +193,10 @@ textarea, input {
         const dispose = () => {
           observer.disconnect();
           style.remove();
-          document.documentElement.style.removeProperty('--dsw-font-family');
         };
         /* Page unload drops the style and observer anyway; ctx.effect adds hot-reload cleanup.
            ctx.effect runs the callback at once and collects its return value as the disposer. */
-        if (typeof ctx.effect === 'function') ctx.effect(() => dispose, 'llm-chat-bubbles: dom teardown');
+        if (typeof ctx.effect === 'function') ctx.effect(() => dispose, 'terminal-chat: dom teardown');
         } catch {
           /* Decoration failures must not break the page. */
         }
