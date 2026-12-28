@@ -74,8 +74,14 @@ window.__ModuleLoader__.load({
   [data-llm-final]::after { animation: none; }
 }
 
-/* Readability: render LLM reply text in a terminal-style monospace typeface. */
+/* Readability: render LLM reply text in a terminal-style monospace typeface.
+   The shipped markdown container sets its own font-family, so it needs the rule directly. */
 [data-chat-flow-kind="assistant-step"] {
+  font-family: 'JetBrains Mono', 'JetBrainsMono NL', 'Cascadia Mono', 'Cascadia Code',
+    Consolas, monospace;
+}
+
+[data-chat-flow-kind="assistant-step"] [class*="markdown"] {
   font-family: 'JetBrains Mono', 'JetBrainsMono NL', 'Cascadia Mono', 'Cascadia Code',
     Consolas, monospace;
 }
