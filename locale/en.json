@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "LLM chat bubbles",
+    "description": "Renders LLM messages as bubbles, separates the final answer with a [reply] label, and outlines it with an animated pink-to-orange gradient.",
+    "detail": "docs/DETAIL.md"
+  }
+}

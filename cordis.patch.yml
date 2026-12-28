@@ -1,0 +1,3 @@
+- insert:
+    - id: llm-chat-bubbles
+      name: '@local/llm-chat-bubbles'
