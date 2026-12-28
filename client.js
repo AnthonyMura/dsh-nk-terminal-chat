@@ -84,6 +84,51 @@ window.__ModuleLoader__.load({
 [data-chat-flow-kind="assistant-step"] [class*="markdown"] {
   font-family: 'JetBrains Mono', 'JetBrainsMono NL', 'Cascadia Mono', 'Cascadia Code',
     Consolas, monospace;
+  color: #c9d1d9;
+}
+
+/* Terminal palette: keywords and constructs get distinct colours so dense
+   prose reads as syntax, not one solid grey block. */
+[data-chat-flow-kind="assistant-step"] [class*="markdown"] :is(strong, b) {
+  color: #ff8b45;
+  font-weight: 700;
+}
+
+[data-chat-flow-kind="assistant-step"] [class*="markdown"] em {
+  color: #ffc24b;
+}
+
+[data-chat-flow-kind="assistant-step"] [class*="markdown"] a {
+  color: #79c0ff;
+  text-decoration-color: rgba(121, 192, 255, 0.55);
+}
+
+[data-chat-flow-kind="assistant-step"] [class*="markdown"] :not(pre) > code {
+  color: #7ee787;
+  background: rgba(126, 231, 135, 0.09);
+  border: 1px solid rgba(126, 231, 135, 0.28);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+[data-chat-flow-kind="assistant-step"] [class*="markdown"] pre code {
+  color: #d4d4d4;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+[data-chat-flow-kind="assistant-step"] [class*="markdown"] :is(h1, h2, h3, h4, h5, h6) {
+  color: #ff5fa2;
+}
+
+[data-chat-flow-kind="assistant-step"] [class*="markdown"] li::marker {
+  color: #ff5fa2;
+}
+
+[data-chat-flow-kind="assistant-step"] [class*="markdown"] blockquote {
+  border-left-color: #ffc24b;
+  color: #9da7b3;
 }
 `;
 
