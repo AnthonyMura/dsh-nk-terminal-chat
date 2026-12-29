@@ -1,12 +1,12 @@
 /**
- * @local/terminal-chat — Web client decoration.
+ * dsh-terminal-chat — Web client decoration.
  *
  * Chat-view styling only: bubble cards, "[reply]" separator, animated ring
  * and the terminal semantic palette. Fonts and sizes are managed by the
  * typography setup, not here. All work is DOM marking plus injected CSS.
  */
 window.__ModuleLoader__.load({
-  id: '@local/terminal-chat',
+  id: 'dsh-terminal-chat',
   factory() {
     const BUBBLE = 'data-llm-bubble';
     const FINAL = 'data-llm-final';
@@ -15,7 +15,7 @@ window.__ModuleLoader__.load({
       '[data-step-process], [data-turn-process-member], [data-chat-flow-kind="tool-call"], [data-variant="think"]';
 
     const CSS_TEXT = `
-/* @local/terminal-chat */
+/* dsh-terminal-chat */
 
 /* Bubble around every visible LLM reply sheet. */
 [data-llm-bubble] {
@@ -169,7 +169,7 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         try {
         const style = document.createElement('style');
-        style.setAttribute('data-plugin', '@local/terminal-chat');
+        style.setAttribute('data-plugin', 'dsh-terminal-chat');
         style.textContent = CSS_TEXT;
         document.head.appendChild(style);
 

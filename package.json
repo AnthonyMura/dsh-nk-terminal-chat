@@ -1,8 +1,34 @@
 {
-  "name": "@local/terminal-chat",
+  "name": "dsh-terminal-chat",
   "version": "1.0.0",
-  "private": true,
+  "description": "Terminal-style chat theme for DeepSeek Harness: reply bubble cards, a [reply] separator with a pink-to-orange gradient label, an animated gradient ring, and a terminal semantic palette for assistant replies and user prompts.",
   "type": "module",
+  "main": "index.js",
+  "icon": "icon.svg",
+  "license": "MIT",
+  "author": "AnthonyMura",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "theme",
+    "chat",
+    "terminal",
+    "bubbles",
+    "monospace"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnthonyMura/dsh-terminal-chat.git"
+  },
+  "homepage": "https://github.com/AnthonyMura/dsh-terminal-chat#readme",
+  "bugs": {
+    "url": "https://github.com/AnthonyMura/dsh-terminal-chat/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.0"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -10,9 +36,18 @@
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg"],
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,
