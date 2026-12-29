@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Terminal chat",
-    "description": "Chat-view styling: reply bubbles, [reply] separator with gradient label, animated ring, terminal semantic palette. Fonts and sizes are managed separately.",
+    "title": "NK terminal chat",
+    "description": "Terminal-style chat theme with reply bubble cards, an animated gradient ring, and a terminal semantic palette for assistant replies and user prompts.",
     "detail": "docs/DETAIL.md"
   }
 }
