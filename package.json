@@ -20,11 +20,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AnthonyMura/dsh-terminal-chat.git"
+    "url": "git+https://github.com/AnthonyMura/dsh-nk-terminal-chat.git"
   },
-  "homepage": "https://github.com/AnthonyMura/dsh-terminal-chat#readme",
+  "homepage": "https://github.com/AnthonyMura/dsh-nk-terminal-chat#readme",
   "bugs": {
-    "url": "https://github.com/AnthonyMura/dsh-terminal-chat/issues"
+    "url": "https://github.com/AnthonyMura/dsh-nk-terminal-chat/issues"
   },
   "engines": {
     "dsh": ">=0.2.0"

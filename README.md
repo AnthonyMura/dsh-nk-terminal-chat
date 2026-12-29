@@ -1,4 +1,4 @@
-# dsh-terminal-chat
+# dsh-nk-terminal-chat
 
 A terminal-style chat theme for the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web GUI. It restyles the conversation view only — reply bubbles, a `[reply]` separator, an animated ring, and a terminal semantic palette — while leaving fonts and sizes to your typography setup.
 
@@ -19,7 +19,7 @@ Requires DSH >= 0.2.0.
 
 ```bash
 # from GitHub (no build step — installs instantly)
-dsh plugin add github:AnthonyMura/dsh-terminal-chat
+dsh plugin add github:AnthonyMura/dsh-nk-terminal-chat
 ```
 
 Then refresh the Web GUI (Ctrl+Shift+R). The theme applies to the chat conversation view immediately.
