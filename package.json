@@ -1,6 +1,6 @@
 {
   "name": "dsh-nk-terminal-chat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Terminal-style chat theme for DeepSeek Harness: reply bubble cards, a [reply] separator with a pink-to-orange gradient label, an animated gradient ring, and a terminal semantic palette for assistant replies and user prompts.",
   "type": "module",
   "main": "index.js",
@@ -27,7 +27,7 @@
     "url": "https://github.com/AnthonyMura/dsh-nk-terminal-chat/issues"
   },
   "engines": {
-    "dsh": ">=0.2.0"
+    "dsh": ">=0.2.0 || >=0.4.0-0"
   },
   "exports": {
     ".": "./index.js",

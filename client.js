@@ -127,6 +127,54 @@ window.__ModuleLoader__.load({
   border-left-color: #ffc24b;
   color: #9da7b3;
 }
+
+/* Light theme: the dark-terminal palette above is unreadable on light
+   surfaces, so mirror it with darker hues; base text follows the theme
+   tokens. The body carries data-ds-dark-theme only when dark is active. */
+body:not([data-ds-dark-theme]) [data-chat-flow-kind="assistant-step"] [class*="markdown"] {
+  color: var(--dsw-alias-label-primary, #24292f);
+}
+
+body:not([data-ds-dark-theme]) [data-chat-flow-kind="user"] [class*="bubble"],
+body:not([data-ds-dark-theme]) [data-chat-flow-kind="user"] [class*="bubble"] * {
+  color: var(--dsw-alias-label-primary, #24292f);
+}
+
+body:not([data-ds-dark-theme]) [data-chat-flow-kind="assistant-step"] [class*="markdown"] :is(strong, b) {
+  color: #bc4c00;
+}
+
+body:not([data-ds-dark-theme]) [data-chat-flow-kind="assistant-step"] [class*="markdown"] em {
+  color: #9a6700;
+}
+
+body:not([data-ds-dark-theme]) [data-chat-flow-kind="assistant-step"] [class*="markdown"] a {
+  color: #0969da;
+  text-decoration-color: rgba(9, 105, 218, 0.55);
+}
+
+body:not([data-ds-dark-theme]) [data-chat-flow-kind="assistant-step"] [class*="markdown"] :not(pre) > code {
+  color: #1a7f37;
+  background: rgba(26, 127, 55, 0.08);
+  border: 1px solid rgba(26, 127, 55, 0.3);
+}
+
+body:not([data-ds-dark-theme]) [data-chat-flow-kind="assistant-step"] [class*="markdown"] pre code {
+  color: #24292f;
+}
+
+body:not([data-ds-dark-theme]) [data-chat-flow-kind="assistant-step"] [class*="markdown"] :is(h1, h2, h3, h4, h5, h6) {
+  color: #c2185b;
+}
+
+body:not([data-ds-dark-theme]) [data-chat-flow-kind="assistant-step"] [class*="markdown"] li::marker {
+  color: #c2185b;
+}
+
+body:not([data-ds-dark-theme]) [data-chat-flow-kind="assistant-step"] [class*="markdown"] blockquote {
+  border-left-color: #9a6700;
+  color: var(--dsw-alias-label-secondary, #59636e);
+}
 `;
 
     /** Whether the turn shows any thinking/process content beside plain replies. */
